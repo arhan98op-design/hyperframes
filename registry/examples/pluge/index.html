@@ -1,0 +1,142 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"pluge-white","type":"color","label":"White reference","default":"#dddddd"},
+    {"id":"pluge-gray","type":"color","label":"Gray reference","default":"#777777"},
+    {"id":"pluge-superblack","type":"color","label":"Superblack reference","default":"#000000"},
+    {"id":"pluge-black","type":"color","label":"Black reference","default":"#0a0a0a"},
+    {"id":"pluge-near-black","type":"color","label":"Setup black reference","default":"#1e1e1e"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>PLUGE Test Pattern - HyperFrames</title>
+    <style>
+      :root {
+        --pluge-white: #dddddd;
+        --pluge-gray: #777777;
+        --pluge-superblack: #000000;
+        --pluge-black: #0a0a0a;
+        --pluge-near-black: #1e1e1e;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        margin: 0;
+        overflow: hidden;
+        background: #000;
+      }
+
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        background: var(--pluge-superblack);
+      }
+
+      .field {
+        position: absolute;
+        inset: 0;
+      }
+
+      .field-white {
+        left: 0;
+        width: 240px;
+        background: var(--pluge-white);
+      }
+
+      .field-gray {
+        left: 240px;
+        width: 1440px;
+        background: var(--pluge-gray);
+      }
+
+      .field-black {
+        right: 0;
+        left: auto;
+        width: 240px;
+        background: var(--pluge-white);
+      }
+
+      .pluge {
+        position: absolute;
+        top: 390px;
+        left: 480px;
+        display: grid;
+        grid-template-columns: repeat(3, 320px);
+        height: 300px;
+      }
+
+      .bar {
+        width: 320px;
+        height: 300px;
+      }
+
+      .bar-superblack {
+        background: var(--pluge-superblack);
+      }
+
+      .bar-black {
+        background: var(--pluge-black);
+      }
+
+      .bar-near-black {
+        background: var(--pluge-near-black);
+      }
+
+      .label {
+        color: #fff;
+        font-family: Inter, sans-serif;
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        white-space: nowrap;
+      }
+
+      .label-row {
+        position: absolute;
+        top: 708px;
+        left: 480px;
+        display: grid;
+        grid-template-columns: repeat(3, 320px);
+        width: 960px;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="pluge"
+      data-start="0"
+      data-duration="10"
+      data-width="1920"
+      data-height="1080"
+      data-no-timeline
+    >
+      <div class="field field-white" aria-hidden="true"></div>
+      <div class="field field-gray" aria-hidden="true"></div>
+      <div class="field field-black" aria-hidden="true"></div>
+
+      <div class="pluge" aria-label="PLUGE black-level reference bars">
+        <div class="bar bar-superblack"></div>
+        <div class="bar bar-black"></div>
+        <div class="bar bar-near-black"></div>
+      </div>
+
+      <div class="label-row" aria-label="Black-level labels">
+        <span class="label">SUPERBLACK</span>
+        <span class="label">0 IRE</span>
+        <span class="label">SETUP</span>
+      </div>
+    </div>
+  </body>
+</html>
